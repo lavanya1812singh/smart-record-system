@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="container">
+  <h2>📄 Record Details</h2>
+
+  <div class="card">
+    <p><strong>ID:</strong> <span id="id"></span></p>
+    <p><strong>Rider:</strong> <span id="rider"></span></p>
+    <p><strong>Location:</strong> <span id="location"></span></p>
+    <p><strong>Duration:</strong> <span id="duration"></span></p>
+    <p><strong>Status:</strong> <span id="status" class="status"></span></p>
+  </div>
+
+  <button onclick="goUpdate()">Update</button>
+</div>
+
+<script>
+const record = JSON.parse(localStorage.getItem("record"));
+
+document.getElementById("id").innerText = record.reservationId;
+document.getElementById("rider").innerText = record.riderId;
+document.getElementById("location").innerText = record.dockLocation;
+document.getElementById("duration").innerText = record.duration;
+
+const statusEl = document.getElementById("status");
+statusEl.innerText = record.status;
+
+// Color based on status
+if (record.status === "active") {
+  statusEl.style.color = "green";
+} else {
+  statusEl.style.color = "red";
+}
+
+function goUpdate() {
+  window.location = "update.html";
+}
+</script>

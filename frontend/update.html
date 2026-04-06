@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="style.css">
+
+<div class="container">
+  <h2>✏️ Update Record</h2>
+
+  <div class="card">
+    <input id="dockLocation" placeholder="Enter new location">
+    <input id="duration" placeholder="Enter new duration">
+  </div>
+
+  <button onclick="update()">Update</button>
+  <br><br>
+  <button onclick="goBack()" class="secondary">⬅ Back</button>
+</div>
+
+<script>
+const record = JSON.parse(localStorage.getItem("record"));
+
+async function update() {
+  const location = document.getElementById("dockLocation").value;
+  const duration = document.getElementById("duration").value;
+
+  if (!location || !duration) {
+    alert("Please fill all fields ❗");
+    return;
+  }
+
+  const res = await fetch("http://localhost:5000/api/update", {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      reservationId: record.reservationId,
+      riderId: record.riderId,
+      dockLocation: location,
+      duration: duration
+    })
+  });
+
+  if (res.status !== 200) {
+    window.location = "failure.html";
+  } else {
+    window.location = "success.html";
+  }
+}
+
+function goBack() {
+  window.location = "details.html";
+}
+</script>
